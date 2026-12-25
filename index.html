@@ -8,7 +8,7 @@
   <meta property="og:title" content="Peak Flow | AI Automation & Intelligent Workflows" />
   <meta property="og:description" content="Automate repetitive work and scale at peak efficiency with custom AI agents and workflow automation." />
   <meta property="og:type" content="website" />
-  <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="icon" type="image/png" href="logo.png?v=2" />
 
   <!-- Apply saved theme before paint to prevent flicker -->
   <script>
@@ -41,9 +41,10 @@
       --hero-glow: radial-gradient(circle at 50% 0%, rgba(6, 182, 212, 0.16), transparent 62%);
       --grid-line: rgba(148, 163, 184, 0.06);
       --card-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
-      --logo-bg: #ffffff;
-      --logo-pad: 4px;
+      --logo-bg: transparent;
+      --logo-pad: 0px;
       --logo-blend: normal;
+      --logo-filter: drop-shadow(0 0 8px rgba(6, 182, 212, 0.28));
     }
 
     /* Day Theme */
@@ -68,6 +69,7 @@
       --logo-bg: transparent;
       --logo-pad: 0px;
       --logo-blend: multiply;
+      --logo-filter: none;
     }
 
     * {
@@ -126,14 +128,15 @@
     }
 
     .logo-img {
-      height: 44px;
-      width: 44px;
+      height: 52px;
+      width: auto;
       object-fit: contain;
-      border-radius: 10px;
+      border-radius: 0;
       background: var(--logo-bg);
       padding: var(--logo-pad);
       mix-blend-mode: var(--logo-blend);
-      transition: background-color 0.3s ease;
+      filter: var(--logo-filter);
+      transition: background-color 0.3s ease, filter 0.3s ease;
     }
 
     .logo-wordmark { color: var(--text); }
@@ -694,12 +697,13 @@
     }
 
     .footer-logo {
-      height: 68px;
+      height: 80px;
       width: auto;
-      border-radius: 12px;
+      border-radius: 0;
       background: var(--logo-bg);
       padding: var(--logo-pad);
       mix-blend-mode: var(--logo-blend);
+      filter: var(--logo-filter);
     }
 
     .footer-links {
@@ -799,7 +803,7 @@
   <header>
     <div class="nav-container">
       <a href="#" class="logo">
-        <img src="logo.png" alt="Peak Flow Logo" class="logo-img" onerror="this.style.display='none'" />
+        <img src="logo.png?v=2" alt="Peak Flow Logo" class="logo-img" onerror="this.style.display='none'" />
         <span class="logo-wordmark">PEAK<span class="logo-accent">FLOW</span></span>
       </a>
 
@@ -1128,7 +1132,7 @@
   </main>
 
   <footer>
-    <img src="logo.png" alt="Peak Flow AI Automation Agency" class="footer-logo" onerror="this.style.display='none'" />
+    <img src="logo.png?v=2" alt="Peak Flow AI Automation Agency" class="footer-logo" onerror="this.style.display='none'" />
     <div class="footer-links">
       <a href="#services">Solutions</a>
       <a href="#roi">ROI Calculator</a>
@@ -1228,7 +1232,6 @@
         const answer = item.querySelector('.faq-answer');
         const isOpen = item.classList.contains('open');
 
-        // Close other items
         document.querySelectorAll('.faq-item.open').forEach(openItem => {
           openItem.classList.remove('open');
           openItem.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
